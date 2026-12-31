@@ -147,6 +147,8 @@ Body (JSON string):
 
 Endpoint flag: `POST /boafrm/formLogin` body `{"topicurl":"getting/IsOrgUserPass"}` -> `{"isorgpass":"no","isorgadmin":"no"}` (jika `isorgpass=yes`, login page memaksa set password awal via `setting/setAdminPass`).
 
+- Catatan: jika kredensial diset ke nilai default pabrik (mis. `admin`/`admin`), `IsOrgUserPass` mengembalikan `isorgpass=yes` dan `isorgadmin=yes`. Halaman login lalu menampilkan layar "New Login Password" (set password awal via `setting/setAdminPass`) alih-alih form login; API `setting/setUserLogin` tetap menerima `admin`/`admin` dan mengembalikan respons kosong (sukses). Password < 6 karakter (di luar batas UI 6-15) dapat diset lewat `flash set USER_PASSWORD <pw>` / `TotolinkClient.set_flash` langsung.
+
 ### 2.4 Penyimpanan kredensial: `flash` MIB
 
 - `flash all` (root) menunjukkan antara lain:

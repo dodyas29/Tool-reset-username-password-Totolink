@@ -57,6 +57,7 @@ Catatan: `GET /login.htm/../wizardset.htm` -> `400`; bypass berlaku untuk endpoi
   - Login dengan plaintext tersebut berhasil.
   - Catatan: saat nilai berupa string 32-hex diberikan ke `flash set`, string itulah yang menjadi password efektif; jadi selalu berikan plaintext.
 - Setelah `flash set` + reload handler, kredensial baru langsung bisa dipakai login (tanpa reboot manual). Verifikasi: respons login kosong + `/home.htm` 200.
+- Jika diset ke kredensial default pabrik (mis. `admin`/`admin`): `IsOrgUserPass` -> `isorgpass=yes`, `isorgadmin=yes`; halaman login menampilkan layar "New Login Password" (paksa set password awal), tetapi API `setting/setUserLogin` tetap menerima `admin`/`admin` dengan respons kosong.
 
 ## Perilaku sesi / `sessionCheck`
 
