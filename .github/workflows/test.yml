@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile
+        run: python3 -m py_compile totolink_reset.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Version
+        run: ./totolink-reset --version
+      - name: Dry-run CLI
+        run: |
+          ./totolink-reset --ip 192.0.2.10 \
+            --username testadmin --password TestPass123 --dry-run
